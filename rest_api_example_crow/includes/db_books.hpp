@@ -4,3 +4,4 @@
 
 pqxx::connection *connect();
 void disconnect(pqxx::connection *connection);
+bool create_table(pqxx::connection *connection);

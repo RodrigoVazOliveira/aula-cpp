@@ -6,7 +6,7 @@
 
 int main() {
     pqxx::connection *connection = connect();
-
+    create_table(connection);
     crow::SimpleApp app;
     home(app);
     app

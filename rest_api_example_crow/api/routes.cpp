@@ -1,4 +1,5 @@
-#include "includes/routes.hpp"
+#include <crow.h>
+#include "../includes/routes.hpp"
 
 void home(crow::SimpleApp& simple_app) {
     CROW_ROUTE(simple_app, "/")([](){
