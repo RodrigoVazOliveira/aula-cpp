@@ -1,4 +1,9 @@
+#pragma once
+
 #include <crow.h>
 
-void home(crow::SimpleApp& simple_app);
+namespace api {
+    void home(crow::SimpleApp& simple_app);
+    void create_author(crow::SimpleApp& simple_app);
+}
 

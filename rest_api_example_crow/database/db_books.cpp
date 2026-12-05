@@ -1,4 +1,5 @@
 #include "../includes/db_books.hpp"
+#include "../models/author.hpp"
 #include <pqxx/pqxx>
 #include <iostream>
 #include <string>
@@ -56,4 +57,25 @@ bool create_table(pqxx::connection* connection) {
     return true;
 }
 
+model::Author create_author(model::Author& author,
+        pqxx::connection *connection) {
+    const std::string sql = "INSERT INTO author (name) VALUES ($1);";
+    pqxx::work tx(*connection);
+    try {
+        auto result = tx.exec(sql, pqxx::params(author.get_name()));
+        
+        model::Author author_created = model::Author(
+                result[0]["id"].as<std::string>(), 
+                author.get_name()
+                );
+
+        tx.commit();
+
+        return author_created;
+    } catch (const std::exception& e) {
+        std::cerr << "Ocorreu um problema ao tentar inserir um novo author" 
+            << e.what() << "\n";
+        throw e;   
+    }
+}
 
