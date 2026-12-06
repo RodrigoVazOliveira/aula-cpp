@@ -2,9 +2,8 @@
 #include "../models/author.hpp"
 #include <pqxx/pqxx>
 #include <iostream>
-#include <string>
 
-pqxx::connection *connect()
+pqxx::connection *db::connect()
 {
   std::cout << " Criando conexao com banco de dados\n";
   try
@@ -21,7 +20,7 @@ pqxx::connection *connect()
   }
 }
 
-void disconnect(pqxx::connection *connection)
+void db::disconnect(pqxx::connection *connection)
 {
   std::cout << " Desconectando do banco de dados\n";
   try
@@ -38,7 +37,7 @@ void disconnect(pqxx::connection *connection)
   }
 }
 
-bool create_table(pqxx::connection* connection) {
+bool db::create_table(pqxx::connection* connection) {
     std::string sql_command = "CREATE TABLE IF NOT EXISTS author ("
                 "id UUID DEFAULT gen_random_uuid(),"
                 "name VARCHAR(150) NOT NULL,"
@@ -57,9 +56,10 @@ bool create_table(pqxx::connection* connection) {
     return true;
 }
 
-model::Author create_author(model::Author& author,
-        pqxx::connection *connection) {
-    const std::string sql = "INSERT INTO author (name) VALUES ($1);";
+model::Author db::create_author(
+  const model::Author& author,
+  pqxx::connection *connection) {
+    const std::string sql = "INSERT INTO author (name) VALUES ($1) RETURNING id;";
     pqxx::work tx(*connection);
     try {
         auto result = tx.exec(sql, pqxx::params(author.get_name()));
@@ -78,4 +78,3 @@ model::Author create_author(model::Author& author,
         throw e;   
     }
 }
-

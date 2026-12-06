@@ -5,16 +5,17 @@
 
 
 int main() {
-    pqxx::connection *connection = connect();
-    create_table(connection);
+    pqxx::connection *connection = db::connect();
+    db::create_table(connection);
     crow::SimpleApp app;
-    home(app);
+    api::home(app);
+    api::create_author(app, connection);
     app
       .port(18080)
       .multithreaded()
       .run();
 
-    disconnect(connection);
+    db::disconnect(connection);
 
     return 0;
 }
